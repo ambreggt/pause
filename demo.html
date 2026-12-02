@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Démo – Pause</title>
+<meta name="description" content="Essaie l'application Pause en une minute : mets un article en pause, vois ce que tu as déjà et découvre ton bilan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-head">
+  <div class="wrap topbar" style="padding-top:0">
+    <a class="brand" href="index.html"><i aria-hidden="true"></i>Pause</a>
+    <nav class="nav" aria-label="Menu principal">
+      <a href="index.html">Accueil</a>
+      <a href="demo.html" aria-current="page">Démo</a>
+      <a href="questions.html">Questions</a>
+      <a class="navcta" href="https://docs.google.com/forms/d/e/1FAIpQLSdZYUvCDdZICubdx0h2UZcMja5hD9YAbAopZiEU56IptwmxuQ/viewform" target="_blank" rel="noopener">Liste d'attente</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--sun)">Démo interactive</p>
+    <h1>Essaie Pause en 1 minute.</h1>
+    <p class="lead">Touche les boutons dans le téléphone pour suivre un achat, du coup de cœur sur TikTok jusqu'à ton bilan.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap demo">
+      <div class="demo-text" aria-live="polite">
+        <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="eyebrow" id="d-step" style="margin-top:1.2rem">Étape 1 sur 4</p>
+        <h2 id="d-title">Tu vois une robe sur TikTok.</h2>
+        <p class="expl" id="d-text">Elle est belle, il reste « seulement 3 en stock » et ton pouce est déjà sur « Acheter ». Au lieu de payer, touche le bouton Pause dans le menu Partager.</p>
+        <div class="why" id="d-why"><b>Bon à savoir</b><span>Pause fonctionne depuis le bouton « Partager » de TikTok, d'Instagram ou de ton navigateur. Tu peux aussi coller un lien.</span></div>
+        <button class="restart" id="restart" type="button">Recommencer la démo</button>
+      </div>
+
+      <div class="device">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+          <div class="app-head"><b id="app-title">TikTok Shop</b><span class="hint" id="app-sub">Article repéré</span></div>
+
+          <!-- 1. Boutique -->
+          <div class="view" data-view="shop">
+            <div class="shop">
+              <div class="img"><div class="dress" aria-hidden="true"></div></div>
+              <div class="info">
+                <b>Robe noire satinée</b>
+                <span>Boutique en ligne · Plus que 3 en stock</span>
+                <div class="price">64,99 $</div>
+              </div>
+            </div>
+            <p class="hint">Partager vers…</p>
+            <button class="share" type="button" data-go="pause"><i aria-hidden="true"></i>Pause<br><span style="font-weight:500;color:var(--muted);font-size:.8rem">Mettre cet article en pause 48 h</span></button>
+          </div>
+
+          <!-- 2. En pause -->
+          <div class="view" data-view="pause">
+            <div class="panel" style="text-align:center">
+              <span class="tag" style="background:var(--coral);display:inline-block">En pause</span>
+              <p style="margin-top:8px;font-weight:700">Robe noire satinée · 64,99 $</p>
+              <div class="timer" id="timer" style="margin-top:8px">47:59:59</div>
+              <p class="hint" style="margin-top:4px">avant de décider</p>
+            </div>
+            <button class="skip" type="button" data-go="decide">⏩ Avancer de 48 h (démo)</button>
+            <div class="panel alert">
+              <p class="lbl">Déjà chez toi</p>
+              <div class="mini" style="margin-top:8px">
+                <div class="thumb"><div class="dress small" aria-hidden="true"></div></div>
+                <div><b>Robe noire, coupe droite</b><span>Ajoutée en mars · portée 2 fois</span></div>
+              </div>
+              <p style="font-size:.85rem;margin-top:10px">Elle ressemble beaucoup à celle que tu veux commander.</p>
+            </div>
+            <div class="panel mini" style="cursor:pointer" data-toast="Seconde main : une robe semblable à 39 $ près de chez toi (exemple).">
+              <div class="thumb" style="background:#e6f7f4"><div class="shirt" style="width:30px;height:26px;margin:0" aria-hidden="true"></div></div>
+              <div><b>Voir en seconde main</b><span>Des modèles semblables, moins chers</span></div>
+            </div>
+          </div>
+
+          <!-- 3. Décision -->
+          <div class="view" data-view="decide">
+            <div class="panel" style="text-align:center">
+              <p class="hint">48 heures plus tard</p>
+              <p style="font-family:var(--display);font-weight:800;font-size:1.4rem;margin-top:6px">Tu la veux encore ?</p>
+              <p style="font-size:.85rem;color:var(--muted);margin-top:6px">Aucune mauvaise réponse. Tu restes libre.</p>
+            </div>
+            <div class="choice">
+              <button class="primary" type="button" data-choice="drop">Non, je laisse tomber</button>
+              <button type="button" data-choice="second">Je la prends en seconde main</button>
+              <button type="button" data-choice="buy">Oui, je l'achète</button>
+            </div>
+            <p class="hint">Si tu l'achètes, Pause l'ajoute à ta garde-robe.</p>
+          </div>
+
+          <!-- 4. Bilan -->
+          <div class="view" data-view="bilan">
+            <div class="panel" style="text-align:center">
+              <p class="hint">Gardé dans tes poches en décembre</p>
+              <div class="bignum" id="b-total" style="margin-top:6px">0 $</div>
+              <p style="font-size:.85rem;margin-top:6px" id="b-msg"></p>
+            </div>
+            <div class="panel">
+              <b style="font-size:.9rem">Ce mois-ci</b>
+              <div class="rows" id="b-rows"></div>
+            </div>
+            <div class="panel" style="font-size:.8rem;color:var(--muted)">
+              <b style="color:var(--fg)">Comment on calcule ?</b><br>
+              Un achat compte comme évité si tu ne l'achètes pas dans les 30 jours. Si tu l'achètes plus tard, il est retiré de ton bilan.
+            </div>
+          </div>
+
+          <!-- Garde-robe -->
+          <div class="view" data-view="closet">
+            <div class="panel">
+              <b style="font-size:.9rem">Ma garde-robe · <span id="c-count">5</span> vêtements</b>
+              <div class="closet" style="margin-top:10px" id="c-grid">
+                <div>Robe noire</div><div>Jean droit</div><div>Chandail gris</div><div>Blazer beige</div><div>Baskets blanches</div><div class="add">+ Ajouter</div>
+              </div>
+            </div>
+            <div class="panel" style="display:grid;gap:10px">
+              <b style="font-size:.9rem">Remplis-la à ton rythme</b>
+              <div class="opt"><i></i><span><b>Commence avec 5 vêtements.</b> Une photo chacun, pas besoin de tout ton placard.</span></div>
+              <div class="opt"><i></i><span><b>Transfère un reçu de commande</b> par courriel : l'article s'ajoute tout seul.</span></div>
+              <div class="opt off"><i></i><span><b>Lecture automatique des courriels :</b> désactivée. Tu choisis ce que tu envoies.</span></div>
+              <div class="opt"><i></i><span><b>Aucune connexion bancaire</b> nécessaire.</span></div>
+            </div>
+          </div>
+
+          <div class="toast" id="toast" role="status"></div>
+
+          <nav class="tabs" aria-label="Onglets de l'application">
+            <button type="button" data-tab="pause" class="on"><i></i>Pauses</button>
+            <button type="button" data-tab="closet"><i></i>Garde-robe</button>
+            <button type="button" data-tab="bilan"><i></i>Bilan</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="wrap cta-row" style="margin-top:2.4rem; justify-content:center">
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdZYUvCDdZICubdx0h2UZcMja5hD9YAbAopZiEU56IptwmxuQ/viewform" target="_blank" rel="noopener">Ça me plaît, je m'inscris</a>
+      <a class="ghost dark" href="questions.html">J'ai des questions</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Démo à des fins de validation : les articles et les montants sont des exemples. Projet étudiant de l'Équipe I, HEC Montréal, automne 2026.</span>
+    <nav aria-label="Pied de page"><a href="index.html">Accueil</a><a href="demo.html">Démo</a><a href="questions.html">Questions</a></nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var TEXT = {
+    shop:   {n:1, t:"Tu vois une robe sur TikTok.", d:"Elle est belle, il reste « seulement 3 en stock » et ton pouce est déjà sur « Acheter ». Au lieu de payer, touche le bouton Pause dans le menu Partager.", w:["Bon à savoir","Pause fonctionne depuis le bouton « Partager » de TikTok, d'Instagram ou de ton navigateur. Tu peux aussi coller un lien."], title:"TikTok Shop", sub:"Article repéré"},
+    pause:  {n:2, t:"Ton envie est en pause, pas interdite.", d:"Un minuteur de 48 heures démarre. Pendant ce temps, Pause te montre la robe noire que tu as déjà, et des options en seconde main. Touche « Voir en seconde main », puis « Avancer de 48 h ».", w:["Rien n'est bloqué","Besoin urgent d'une tenue ? Tu peux lever la pause à tout moment. Pause t'aide à réfléchir, il ne décide pas pour toi."], title:"Pause", sub:"1 article en attente"},
+    decide: {n:3, t:"48 heures plus tard, c'est toi qui décides.", d:"Souvent, l'envie est passée. Parfois non, et c'est correct. Choisis une réponse pour voir ton bilan.", w:["Sans culpabilité","Pause ne te juge pas. Le but n'est pas de ne plus acheter, mais d'acheter ce que tu veux vraiment."], title:"Pause", sub:"Le délai est terminé"},
+    bilan:  {n:4, t:"Ton bilan, en un coup d'œil.", d:"Chaque mois, tu vois combien tu as gardé dans tes poches grâce aux achats que tu as laissé passer. Va voir aussi l'onglet « Garde-robe ».", w:["Calcul transparent","Un achat compte comme évité seulement si tu ne l'achètes pas dans les 30 jours."], title:"Mon bilan", sub:"Décembre"},
+    closet: {n:4, t:"Ta garde-robe se remplit petit à petit.", d:"Pas besoin de photographier tout ton placard le premier jour. Commence avec quelques vêtements, puis transfère tes reçus de commande au fil de tes achats.", w:["Tes données, tes choix","Aucune connexion bancaire, et rien n'est lu sans ton accord. Pause respectera la Loi 25 du Québec."], title:"Ma garde-robe", sub:"À ton rythme"}
+  };
+  var views = document.querySelectorAll('.view'), tabs = document.querySelectorAll('.tabs button');
+  var bars = document.querySelectorAll('.progress span');
+  var choice = 'drop', timerId = null, left = 48*3600 - 1;
+
+  function money(v){ return v.toFixed(2).replace('.', ',') + ' $'; }
+  function show(name){
+    views.forEach(function(v){ v.classList.toggle('active', v.dataset.view === name); });
+    var tab = (name === 'closet') ? 'closet' : (name === 'bilan' ? 'bilan' : 'pause');
+    tabs.forEach(function(b){ b.classList.toggle('on', b.dataset.tab === tab); });
+    var T = TEXT[name];
+    document.getElementById('d-step').textContent = 'Étape ' + T.n + ' sur 4';
+    document.getElementById('d-title').textContent = T.t;
+    document.getElementById('d-text').textContent = T.d;
+    document.getElementById('d-why').innerHTML = '<b>' + T.w[0] + '</b><span>' + T.w[1] + '</span>';
+    document.getElementById('app-title').textContent = T.title;
+    document.getElementById('app-sub').textContent = T.sub;
+    bars.forEach(function(b, i){ b.classList.toggle('on', i < T.n); });
+    if (name === 'pause') startTimer(); else stopTimer();
+    if (name === 'bilan') renderBilan();
+    current = name;
+  }
+  var current = 'shop';
+
+  function startTimer(){
+    stopTimer(); left = 48*3600 - 1; tick();
+    timerId = setInterval(tick, 1000);
+  }
+  function stopTimer(){ if (timerId) clearInterval(timerId); timerId = null; }
+  function tick(){
+    var h = Math.floor(left/3600), m = Math.floor(left%3600/60), s = left%60;
+    document.getElementById('timer').textContent = [h,m,s].map(function(x){ return String(x).padStart(2,'0'); }).join(':');
+    left = Math.max(0, left-1);
+  }
+
+  function renderBilan(){
+    var base = [['Chandail en tricot', 49.99], ['Jean large', 79.00]];
+    var rows = base.slice(), total, msg;
+    if (choice === 'drop'){ rows.unshift(['Robe noire satinée', 64.99]); msg = "Bravo, la robe est restée dans la boutique."; }
+    else if (choice === 'second'){ rows.unshift(['Robe noire (seconde main)', 25.99]); msg = "Tu as eu ta robe, pour 26 $ de moins."; }
+    else { msg = "Tu as acheté la robe, et c'est correct. Elle est ajoutée à ta garde-robe."; }
+    total = rows.reduce(function(a,r){ return a + r[1]; }, 0);
+    document.getElementById('b-total').textContent = '+ ' + money(total);
+    document.getElementById('b-msg').textContent = msg;
+    document.getElementById('b-rows').innerHTML = rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + money(r[1]) + '</b></div>'; }).join('') +
+      (choice === 'buy' ? '<div class="minus"><span>Robe noire satinée (achetée)</span><span>0,00 $</span></div>' : '');
+    var grid = document.getElementById('c-grid'), has = grid.querySelector('[data-new]');
+    if (choice !== 'drop' && !has){ var d = document.createElement('div'); d.dataset.new = '1'; d.textContent = 'Robe satinée'; grid.insertBefore(d, grid.querySelector('.add')); document.getElementById('c-count').textContent = '6'; }
+    if (choice === 'drop' && has){ has.remove(); document.getElementById('c-count').textContent = '5'; }
+  }
+
+  function toast(msg){
+    var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('[data-go],[data-choice],[data-tab],[data-toast],.add');
+    if (!el) return;
+    if (el.dataset.go) show(el.dataset.go);
+    else if (el.dataset.choice){ choice = el.dataset.choice; show('bilan'); }
+    else if (el.dataset.tab){
+      var t = el.dataset.tab;
+      if (t === 'pause') show(current === 'shop' || current === 'decide' ? current : 'pause');
+      else show(t);
+    }
+    else if (el.dataset.toast) toast(el.dataset.toast);
+    else if (el.classList.contains('add')) toast('Dans l’appli, tu prendrais une photo ou tu transférerais un reçu.');
+  });
+  document.getElementById('restart').addEventListener('click', function(){ choice = 'drop'; show('shop'); });
+
+  var start = { '#etape-2':'pause', '#etape-3':'decide', '#etape-4':'bilan', '#garde-robe':'closet' }[location.hash] || 'shop';
+  show(start);
+})();
+</script>
+</body>
+</html>
